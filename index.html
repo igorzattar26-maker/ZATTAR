@@ -2628,14 +2628,7 @@ let currentLibItem = 'tce-estrutura';
 function renderLibrary() {
   const container = document.getElementById('lib-container');
   const item = LIBRARY.find(x => x.id === currentLibItem) || LIBRARY[0];
-
-  const menuItems = LIBRARY.map(l => `
-    <div class="lib-menu-item ${l.id === currentLibItem ? 'active' : ''}" onclick="selectLibItem('${l.id}')">
-      <span class="lib-menu-icon">${l.icon}</span>
-      <span class="lib-menu-text">${l.title}</span>
-      <span class="lib-menu-tag">${l.tag}</span>
-    </div>
-  `).join('');
+  const isMobile = window.innerWidth <= 768;
 
   const sections = item.sections.map(s => `
     <div class="lib-section">
@@ -2644,24 +2637,74 @@ function renderLibrary() {
     </div>
   `).join('');
 
-  container.innerHTML = `
-    <div class="lib-grid">
-      <div class="lib-sidebar">
-        <div class="lib-sidebar-title">Temas</div>
-        ${menuItems}
+  if (isMobile) {
+    // MOBILE: dropdown de seleção + conteúdo full width
+    const options = LIBRARY.map(l =>
+      `<option value="${l.id}" ${l.id === currentLibItem ? 'selected' : ''}>${l.icon} ${l.title}</option>`
+    ).join('');
+
+    container.innerHTML = `
+      <div style="margin-bottom:1rem">
+        <select onchange="selectLibItem(this.value)" style="
+          width:100%;
+          background:var(--panel);
+          border:1px solid var(--border);
+          border-radius:4px;
+          color:var(--text);
+          font-family:var(--oswald);
+          font-size:0.9rem;
+          padding:0.85rem 1rem;
+          appearance:none;
+          -webkit-appearance:none;
+          background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23d4af52' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E\");
+          background-repeat:no-repeat;
+          background-position:right 1rem center;
+          padding-right:2.5rem;
+          cursor:pointer;
+        ">
+          ${options}
+        </select>
       </div>
-      <div class="lib-content">
-        <div class="lib-content-header">
-          <span class="lib-content-icon">${item.icon}</span>
+      <div class="lib-content" style="border-radius:4px;overflow:hidden">
+        <div class="lib-content-header" style="padding:1rem 1.25rem">
+          <span class="lib-content-icon" style="font-size:1.3rem">${item.icon}</span>
           <div>
-            <div class="lib-content-title">${item.title}</div>
-            <div style="font-family:var(--mono);font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-dim);margin-top:0.25rem">${item.tag}</div>
+            <div class="lib-content-title" style="font-size:1.1rem">${item.title}</div>
+            <div style="font-family:var(--mono);font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-dim);margin-top:0.2rem">${item.tag}</div>
           </div>
         </div>
-        <div class="lib-content-body">${sections}</div>
+        <div class="lib-content-body" style="padding:1.25rem 1rem">${sections}</div>
       </div>
-    </div>
-  `;
+    `;
+  } else {
+    // DESKTOP: grid sidebar + conteúdo
+    const menuItems = LIBRARY.map(l => `
+      <div class="lib-menu-item ${l.id === currentLibItem ? 'active' : ''}" onclick="selectLibItem('${l.id}')">
+        <span class="lib-menu-icon">${l.icon}</span>
+        <span class="lib-menu-text">${l.title}</span>
+        <span class="lib-menu-tag">${l.tag}</span>
+      </div>
+    `).join('');
+
+    container.innerHTML = `
+      <div class="lib-grid">
+        <div class="lib-sidebar">
+          <div class="lib-sidebar-title">Temas</div>
+          ${menuItems}
+        </div>
+        <div class="lib-content">
+          <div class="lib-content-header">
+            <span class="lib-content-icon">${item.icon}</span>
+            <div>
+              <div class="lib-content-title">${item.title}</div>
+              <div style="font-family:var(--mono);font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-dim);margin-top:0.25rem">${item.tag}</div>
+            </div>
+          </div>
+          <div class="lib-content-body">${sections}</div>
+        </div>
+      </div>
+    `;
+  }
 }
 
 function selectLibItem(id) {
@@ -2669,6 +2712,12 @@ function selectLibItem(id) {
   renderLibrary();
   document.getElementById('lib-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+
+window.addEventListener('resize', () => {
+  if (document.getElementById('view-biblioteca').classList.contains('active')) {
+    renderLibrary();
+  }
+});
 
 // ============ ESTADO ============
 let judgedCases = new Set();
