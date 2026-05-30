@@ -804,16 +804,85 @@ main {
 .empty-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; }
 
 @media (max-width: 768px) {
-  main { padding: 1.5rem 1rem; }
-  .app-header { padding: 1rem; flex-wrap: wrap; gap: 1rem; }
+  main { padding: 1rem 0.75rem; }
+  .app-header { padding: 0.75rem 1rem; flex-wrap: wrap; gap: 0.75rem; }
   .header-stats { gap: 1rem; }
-  .tabs { padding: 0 1rem; }
-  .tab { padding: 0.85rem 1rem; font-size: 0.7rem; }
+  .hstat-n { font-size: 1.1rem; }
+  .tabs { padding: 0 0.5rem; gap: 0; }
+  .tab { padding: 0.75rem 0.6rem; font-size: 0.62rem; gap: 0.3rem; }
+  .tab-icon { font-size: 0.8rem; }
   .fact-grid { grid-template-columns: 1fr; }
-  .modal-overlay { padding: 1rem; }
-  .modal-body { padding: 1.5rem; }
-  .lib-grid { grid-template-columns: 1fr; }
-  .lib-content-grid { grid-template-columns: 1fr; }
+  .modal-overlay { padding: 0.75rem; }
+  .modal-body { padding: 1.25rem 1rem; }
+
+  /* BIBLIOTECA MOBILE */
+  .lib-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .lib-sidebar {
+    position: static;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    border-radius: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .lib-sidebar::-webkit-scrollbar { display: none; }
+  .lib-sidebar-title { display: none; }
+  .lib-menu-item {
+    flex-shrink: 0;
+    border-bottom: none;
+    border-right: 1px solid var(--border);
+    padding: 0.75rem 1rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 80px;
+    text-align: center;
+  }
+  .lib-menu-item.active {
+    border-left: none;
+    border-bottom: 3px solid var(--gold);
+    background: rgba(212,175,82,0.08);
+  }
+  .lib-menu-icon { font-size: 1.3rem; }
+  .lib-menu-text { font-size: 0.6rem; line-height: 1.2; }
+  .lib-menu-tag { display: none; }
+
+  .lib-content-header { padding: 1rem 1.25rem; }
+  .lib-content-icon { font-size: 1.2rem; }
+  .lib-content-title { font-size: 1.1rem; }
+  .lib-content-body { padding: 1.25rem 1rem; }
+  .lib-section { margin-bottom: 1.5rem; padding-bottom: 1.5rem; }
+  .lib-section-title { font-size: 0.95rem; }
+  .lib-text { font-size: 0.88rem; line-height: 1.7; }
+
+  /* Código — quebra linha no mobile */
+  .lib-code {
+    font-size: 0.7rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    padding: 1rem;
+    line-height: 1.7;
+    overflow-x: visible;
+  }
+
+  /* Grid 2 colunas → 1 coluna */
+  .lib-grid-2 { grid-template-columns: 1fr; gap: 0.75rem; }
+
+  .lib-box { padding: 1rem; }
+  .lib-box-title { font-size: 0.75rem; }
+  .lib-box-text { font-size: 0.82rem; line-height: 1.65; }
+  .lib-quote { font-size: 0.9rem; padding: 0.85rem 1rem; }
+
+  /* Case grid mobile */
+  .case-grid { grid-template-columns: 1fr; }
+  .sim-card { padding: 1.25rem 1rem; }
+  .judge-option { padding: 0.85rem 1rem; }
+  .judge-option-text { font-size: 0.85rem; }
+  .form-grid { grid-template-columns: 1fr; }
 }
 
 /* BIBLIOTECA */
@@ -1008,7 +1077,8 @@ main {
   line-height: 1.8;
   color: var(--text-dim);
   margin: 1rem 0;
-  white-space: pre;
+  white-space: pre-wrap;
+  word-break: break-word;
   overflow-x: auto;
 }
 
