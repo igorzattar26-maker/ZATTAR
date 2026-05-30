@@ -812,6 +812,260 @@ main {
   .fact-grid { grid-template-columns: 1fr; }
   .modal-overlay { padding: 1rem; }
   .modal-body { padding: 1.5rem; }
+  .lib-grid { grid-template-columns: 1fr; }
+  .lib-content-grid { grid-template-columns: 1fr; }
+}
+
+/* BIBLIOTECA */
+.lib-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.lib-sidebar {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  position: sticky;
+  top: 120px;
+}
+
+.lib-sidebar-title {
+  font-family: var(--oswald);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 1rem 1.25rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.lib-menu-item {
+  padding: 0.85rem 1.25rem;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lib-menu-item:last-child { border-bottom: none; }
+
+.lib-menu-item:hover { background: var(--panel2); }
+
+.lib-menu-item.active {
+  background: rgba(212,175,82,0.08);
+  border-left: 3px solid var(--gold);
+}
+
+.lib-menu-icon { font-size: 1rem; flex-shrink: 0; }
+
+.lib-menu-text {
+  font-family: var(--oswald);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--text-dim);
+}
+
+.lib-menu-item.active .lib-menu-text { color: var(--gold); }
+
+.lib-menu-tag {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.4rem;
+  border-radius: 2px;
+  background: rgba(212,175,82,0.1);
+  color: var(--gold-dim);
+  flex-shrink: 0;
+}
+
+.lib-content {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.lib-content-header {
+  background: linear-gradient(135deg, #141b26 0%, #0f141d 100%);
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.lib-content-icon { font-size: 1.5rem; }
+
+.lib-content-title {
+  font-family: var(--oswald);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.lib-content-body { padding: 2rem; }
+
+.lib-section {
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.lib-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.lib-section-title {
+  font-family: var(--oswald);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lib-section-title::before {
+  content: '';
+  width: 3px;
+  height: 1.1rem;
+  background: var(--gold);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.lib-text {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--text-dim);
+  font-weight: 300;
+  margin-bottom: 1rem;
+}
+
+.lib-text:last-child { margin-bottom: 0; }
+.lib-text strong { color: var(--text); font-weight: 500; }
+.lib-text em { color: var(--gold); font-style: italic; }
+
+.lib-box {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  padding: 1.25rem 1.5rem;
+  border-radius: 0 4px 4px 0;
+  margin: 1rem 0;
+}
+
+.lib-box.red { border-left-color: var(--red); }
+.lib-box.green { border-left-color: var(--green); }
+.lib-box.blue { border-left-color: var(--blue); }
+.lib-box.purple { border-left-color: var(--purple); }
+
+.lib-box-title {
+  font-family: var(--oswald);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  color: var(--gold);
+}
+
+.lib-box.red .lib-box-title { color: var(--red); }
+.lib-box.green .lib-box-title { color: var(--green); }
+.lib-box.blue .lib-box-title { color: var(--blue); }
+.lib-box.purple .lib-box-title { color: var(--purple); }
+
+.lib-box-text {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--text-dim);
+  font-weight: 300;
+}
+
+.lib-box-text strong { color: var(--text); font-weight: 500; }
+
+.lib-code {
+  background: #0d1117;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.25rem 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.8;
+  color: var(--text-dim);
+  margin: 1rem 0;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.lib-code .c-gold { color: var(--gold); }
+.lib-code .c-green { color: var(--green); }
+.lib-code .c-red { color: var(--red); }
+.lib-code .c-blue { color: var(--blue); }
+.lib-code .c-muted { color: var(--muted); }
+
+.lib-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.lib-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0;
+}
+
+.lib-tag {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 2px;
+}
+
+.lib-tag.gold { background: rgba(212,175,82,0.1); color: var(--gold); border: 1px solid rgba(212,175,82,0.3); }
+.lib-tag.red { background: rgba(224,87,87,0.1); color: var(--red); border: 1px solid rgba(224,87,87,0.3); }
+.lib-tag.green { background: rgba(82,199,122,0.1); color: var(--green); border: 1px solid rgba(82,199,122,0.3); }
+.lib-tag.blue { background: rgba(87,146,224,0.1); color: var(--blue); border: 1px solid rgba(87,146,224,0.3); }
+.lib-tag.purple { background: rgba(165,113,212,0.1); color: var(--purple); border: 1px solid rgba(165,113,212,0.3); }
+
+.lib-quote {
+  border-left: 3px solid var(--gold);
+  padding: 1rem 1.5rem;
+  background: rgba(212,175,82,0.04);
+  margin: 1rem 0;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.lib-quote-author {
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 0.5rem;
+  font-style: normal;
 }
 </style>
 </head>
@@ -843,8 +1097,9 @@ main {
 
 <div class="tabs">
   <div class="tab active" onclick="switchView('banco', this)"><span class="tab-icon">📁</span> Banco de Casos</div>
-  <div class="tab" onclick="switchView('simulador', this)"><span class="tab-icon">⚖️</span> Simulador de Julgamento</div>
+  <div class="tab" onclick="switchView('simulador', this)"><span class="tab-icon">⚖️</span> Simulador</div>
   <div class="tab" onclick="switchView('formularios', this)"><span class="tab-icon">📝</span> Formulários</div>
+  <div class="tab" onclick="switchView('biblioteca', this)"><span class="tab-icon">📚</span> Biblioteca</div>
 </div>
 
 <main>
@@ -873,6 +1128,15 @@ main {
       <div class="view-desc">Teste seu domínio sobre as pautas que discutimos. Cada formulário foca num tema específico, com feedback detalhado a cada resposta.</div>
     </div>
     <div id="form-container"></div>
+  </div>
+
+  <!-- BIBLIOTECA -->
+  <div class="view" id="view-biblioteca">
+    <div class="view-intro">
+      <div class="view-title">Biblioteca de <span>Resumos</span></div>
+      <div class="view-desc">Todos os temas das nossas sessões, resumidos com profundidade. Leitura, revisão e consulta rápida — do básico ao avançado.</div>
+    </div>
+    <div id="lib-container"></div>
   </div>
 </main>
 
@@ -1763,6 +2027,579 @@ const FORMS = {
   }
 };
 
+// ============ BIBLIOTECA ============
+const LIBRARY = [
+  {
+    id: 'tce-estrutura',
+    icon: '🏛️',
+    title: 'TCE-RJ — Estrutura e Competências',
+    tag: 'Institucional',
+    sections: [
+      {
+        title: 'O que é o TCE-RJ',
+        content: `
+          <p class="lib-text">O Tribunal de Contas do Estado do Rio de Janeiro é um <strong>órgão de controle externo</strong>, criado em 1975 com a fusão dos estados da Guanabara e Rio de Janeiro. Apesar do nome, <strong>não faz parte do Poder Judiciário</strong> — está vinculado à ALERJ como órgão auxiliar do Poder Legislativo.</p>
+          <p class="lib-text">Sua missão central é responder a uma pergunta simples mas poderosa: <em>"o dinheiro público foi gasto de forma legal, legítima e econômica?"</em></p>
+          <div class="lib-code"><span class="c-gold">LEGALIDADE</span>     → O gasto foi autorizado por lei?
+<span class="c-blue">LEGITIMIDADE</span>   → Era necessário ao interesse público?
+<span class="c-green">ECONOMICIDADE</span>  → Poderia custar menos?</div>
+        `
+      },
+      {
+        title: 'Quem o TCE-RJ fiscaliza',
+        content: `
+          <div class="lib-grid-2">
+            <div class="lib-box green">
+              <div class="lib-box-title">✅ Sob jurisdição</div>
+              <div class="lib-box-text">Governador do Estado, secretários estaduais, autarquias e fundações, <strong>91 municípios fluminenses</strong>, câmaras municipais do interior, o próprio TCE-RJ</div>
+            </div>
+            <div class="lib-box red">
+              <div class="lib-box-title">❌ Fora da jurisdição</div>
+              <div class="lib-box-text">Prefeitura do Rio → <strong>TCM-RJ</strong><br>Câmara Municipal do Rio → <strong>TCM-RJ</strong><br>Órgãos federais → <strong>TCU</strong></div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: 'Composição e Cargos',
+        content: `
+          <p class="lib-text"><strong>7 Conselheiros vitalícios</strong> (até 75 anos) — equivalentes a Desembargadores. 4 indicados pela ALERJ, 3 pelo governador (sendo 2 de carreira). Aqui está o risco de <em>captura política</em>: os fiscalizados indicam quem fiscaliza.</p>
+          <div class="lib-code"><span class="c-gold">CONSELHEIRO</span>         → Indica, relata, vota. Cargo político/vitalício.
+<span class="c-blue">PROCURADOR DO MPC</span>   → Independente. Fiscal da lei. Analogia: promotor.
+<span class="c-green">AUDITOR DE C.E.</span>     → Servidor do TCE. Instrui processo. Analogia: delegado/perito.
+<span class="c-purple">PROC. JURÍDICO</span>      → Advogado interno do TCE. Subordinado à Presidência.
+<span class="c-muted">ANALISTA / TÉCNICO</span>  → Apoio técnico-administrativo. Concurso público.</div>
+          <div class="lib-box">
+            <div class="lib-box-title">⚠️ Distinção crítica</div>
+            <div class="lib-box-text">O Procurador do MPC <strong>NÃO é servidor do TCE</strong> e não se subordina a ninguém dentro do tribunal — independência funcional plena. Já o Procurador Jurídico <strong>É servidor</strong> e defende o TCE como instituição, subordinado à Presidência. São figuras completamente diferentes.</div>
+          </div>
+        `
+      },
+      {
+        title: 'Instâncias de Julgamento',
+        content: `
+          <div class="lib-grid-2">
+            <div class="lib-box blue">
+              <div class="lib-box-title">🏛️ Câmaras (1ª e 2ª)</div>
+              <div class="lib-box-text"><strong>3 conselheiros cada.</strong> Casos rotineiros: prestações de contas municipais, registros de atos, tomadas de contas especiais. Sessões semanais — mais ágeis.</div>
+            </div>
+            <div class="lib-box purple">
+              <div class="lib-box-title">🔔 Plenário</div>
+              <div class="lib-box-text"><strong>7 conselheiros.</strong> Contas do Governador, alta relevância, recursos contra Câmaras, aprovação de normas. Instância máxima.</div>
+            </div>
+          </div>
+          <p class="lib-text">Recursos contra decisões das Câmaras sobem ao Plenário, que atua como instância revisora. O acórdão do TCE tem eficácia de <strong>título executivo extrajudicial</strong> — pode ser cobrado judicialmente sem nova ação de mérito.</p>
+        `
+      },
+      {
+        title: 'O Calcanhar de Aquiles',
+        content: `
+          <div class="lib-box red">
+            <div class="lib-box-title">🦶 Coercibilidade</div>
+            <div class="lib-box-text">O TCE condena mas <strong>não executa sozinho</strong>. A cobrança dos valores condenados depende da Procuradoria do Estado ou Município ajuizar a execução. Se a Procuradoria for lenta ou omissa, o dinheiro simplesmente não volta ao erário. É a fragilidade estrutural do sistema de controle externo brasileiro.</div>
+          </div>
+          <div class="lib-quote">
+            "Quis custodiet ipsos custodes?"
+            <div class="lib-quote-author">— Juvenal · Quem vigia os vigilantes? O dilema eterno do controle externo.</div>
+          </div>
+        `
+      }
+    ]
+  },
+  {
+    id: 'fluxo-processual',
+    icon: '⚖️',
+    title: 'Fluxo Processual do TCE-RJ',
+    tag: 'Processo',
+    sections: [
+      {
+        title: 'As 8 Fases do Processo',
+        content: `
+          <div class="lib-code"><span class="c-gold">01 · ORIGEM</span>         Denúncia / Auditoria programada / Prestação de contas
+<span class="c-blue">02 · INSTRUÇÃO</span>      Auditores vão a campo. Análise de docs, preços (SINAPI), medições.
+<span class="c-blue">03 · RELATÓRIO</span>      Relatório de Auditoria Governamental — documento técnico central.
+<span class="c-green">04 · CONTRADITÓRIO</span>  Citação dos responsáveis. Prazo de 30 dias para defesa.
+<span class="c-green">05 · CONTRARRAZÃO</span>   Auditores respondem argumento por argumento da defesa.
+<span class="c-purple">06 · MPC</span>            Procurador emite parecer independente.
+<span class="c-gold">07 · JULGAMENTO</span>     Relator vota. Câmara ou Plenário delibera. Acórdão publicado.
+<span class="c-muted">08 · RECURSOS</span>       Reconsideração e/ou Revisão. Judiciário: só vício formal.</div>
+        `
+      },
+      {
+        title: 'Os 3 Estágios da Despesa Pública',
+        content: `
+          <p class="lib-text">Definidos pela <strong>Lei 4.320/64</strong>, são o caminho que o dinheiro percorre da LOA até o bolso do fornecedor:</p>
+          <div class="lib-code"><span class="c-gold">EMPENHO</span>      → Reserva o valor. "Esse dinheiro é desse fornecedor."
+               Nenhum centavo saiu ainda — é uma promessa formal.
+
+<span class="c-blue">LIQUIDAÇÃO</span>   → Verificação. "O serviço foi prestado? A obra foi feita?"
+               Fiscal de contrato confere e ATESTA. Etapa mais vulnerável.
+
+<span class="c-green">PAGAMENTO</span>    → O dinheiro SAI do cofre público para o fornecedor.</div>
+          <div class="lib-box red">
+            <div class="lib-box-title">⚠️ A Fraude acontece na Liquidação</div>
+            <div class="lib-box-text">Nos casos de Maricá e da merenda escolar, a fraude estava exatamente aqui: fiscais atestavam que o serviço foi prestado (liquidavam) quando não havia sido, ou havia sido só parcialmente. O papel dizia "conferido" — a realidade era outra.</div>
+          </div>
+        `
+      },
+      {
+        title: 'Restos a Pagar (RAP)',
+        content: `
+          <p class="lib-text">São despesas <strong>empenhadas mas não pagas</strong> dentro do exercício financeiro (31/12). Carregam para o ano seguinte como obrigação pendente.</p>
+          <div class="lib-grid-2">
+            <div class="lib-box green">
+              <div class="lib-box-title">RAP Processados</div>
+              <div class="lib-box-text">Empenhado + Liquidado. Serviço já conferido, só falta pagar. Obrigação mais sólida — difícil de cancelar.</div>
+            </div>
+            <div class="lib-box red">
+              <div class="lib-box-title">RAP Não Processados</div>
+              <div class="lib-box-text">Só empenhado. Serviço ainda não prestado. Obrigação mais frágil — pode ser anulado pelo governo seguinte.</div>
+            </div>
+          </div>
+          <div class="lib-box purple">
+            <div class="lib-box-title">🧨 Herança Maldita</div>
+            <div class="lib-box-text">Todo dezembro, governos correm para empenhar o máximo possível — mesmo sem executar — para "garantir" recursos no ano seguinte. Isso trava o orçamento do governo sucessor com compromissos que ele não fez. No RJ, o governo Castro deixou volume expressivo de RAPs que o interino Couto herdou.</div>
+          </div>
+        `
+      },
+      {
+        title: 'Sanções do TCE-RJ',
+        content: `
+          <div class="lib-code"><span class="c-red">MULTA</span>                  → Penalidade pecuniária por irregularidade grave.
+<span class="c-red">IMPUTAÇÃO DE DÉBITO</span>   → Devolver o dano ao erário. Pode ser solidária.
+<span class="c-gold">INABILITAÇÃO</span>          → Proibição de cargo de confiança. Atinge o gestor.
+<span class="c-gold">INIDONEIDADE</span>          → Proibição de contratar com o público. Atinge a empresa.
+<span class="c-blue">TOMADA DE C. ESPECIAL</span> → Processo para apurar dano e identificar responsáveis.
+<span class="c-muted">INELEGIBILIDADE</span>       → NÃO é sanção do TCE. É da Justiça Eleitoral.</div>
+          <div class="lib-box">
+            <div class="lib-box-title">Parecer Prévio sobre Prefeitos</div>
+            <div class="lib-box-text">Para PREFEITOS, o TCE emite apenas parecer prévio. A <strong>decisão final é da Câmara de Vereadores</strong>, que pode derrubar o parecer negativo com <strong>2/3 dos votos</strong>. Se mantida + irrecorrível → Ficha Limpa → Justiça Eleitoral analisa a inelegibilidade.</div>
+          </div>
+        `
+      }
+    ]
+  },
+  {
+    id: 'orcamento',
+    icon: '💰',
+    title: 'Orçamento Público',
+    tag: 'Finanças',
+    sections: [
+      {
+        title: 'O Trio PPA · LDO · LOA',
+        content: `
+          <div class="lib-code"><span class="c-gold">PPA</span> (Plano Plurianual)
+   → 4 anos de planejamento estratégico
+   → "O que o governo quer fazer?"
+   → Enviado até 31/ago do 1º ano de mandato
+
+<span class="c-blue">LDO</span> (Lei de Diretrizes Orçamentárias)
+   → A ponte. Regras para montar o orçamento do ano seguinte.
+   → Metas fiscais, prioridades, critérios.
+   → Enviado até 15 de abril de cada ano.
+
+<span class="c-green">LOA</span> (Lei Orçamentária Anual)
+   → O orçamento de verdade. Todos os números detalhados.
+   → "Quanto vai para cada secretaria/programa/ação?"
+   → Enviado até 30 de setembro. Aprovado até 31 de dezembro.</div>
+          <div class="lib-box red">
+            <div class="lib-box-title">⚠️ Vícios Históricos no RJ</div>
+            <div class="lib-box-text"><strong>Orçamento fictício:</strong> receitas superestimadas para acomodar despesas políticas, sabendo que haverá contingenciamento. <strong>Desconexão PPA→LOA:</strong> o programa existe no plano, a LOA aloca no papel, mas o dinheiro nunca é empenhado.</div>
+          </div>
+        `
+      },
+      {
+        title: 'Emendas Parlamentares',
+        content: `
+          <p class="lib-text">Cada parlamentar pode indicar para onde parte do orçamento deve ir — obras, equipamentos, programas na sua base eleitoral. <strong>A emenda não pode aumentar o total do orçamento</strong> — só realoca.</p>
+          <div class="lib-code"><span class="c-gold">EMENDA INDIVIDUAL</span>   → Cota própria de cada deputado/vereador
+<span class="c-blue">EMENDA DE BANCADA</span>   → Grupo de parlamentares, projetos maiores
+<span class="c-green">EMENDA IMPOSITIVA</span>   → Obriga o Executivo a executar (EC 86/2015)
+                      → No RJ estadual: ainda em discussão</div>
+          <div class="lib-box purple">
+            <div class="lib-box-title">🎭 Governismo de Coalizão</div>
+            <div class="lib-box-text">O Executivo pode contingenciar emendas de oposicionistas e liberar rapidamente as de aliados. Isso transforma o orçamento em ferramenta de controle político permanente — o núcleo do governismo de coalizão.</div>
+          </div>
+        `
+      },
+      {
+        title: 'LRF — Lei de Responsabilidade Fiscal',
+        content: `
+          <p class="lib-text">LC 101/2000. Define limites para o gasto público e obriga transparência. É o "cartão de crédito com limite definido em lei" do gestor público.</p>
+          <div class="lib-code"><span class="c-gold">Limite pessoal — Executivo estadual:</span> 49% da RCL
+<span class="c-blue">Limite pessoal — Municípios:</span>       54% da RCL
+<span class="c-green">Publicação obrigatória:</span>            RGF (semestral) + RREO (bimestral)</div>
+        `
+      }
+    ]
+  },
+  {
+    id: 'legislativo',
+    icon: '🏛️',
+    title: 'ALERJ e Câmara dos Vereadores',
+    tag: 'Legislativo',
+    sections: [
+      {
+        title: 'ALERJ — Assembleia Legislativa do RJ',
+        content: `
+          <p class="lib-text">70 deputados estaduais. Legisla sobre matérias de âmbito estadual. Fiscaliza o Executivo estadual e aprecia as contas do Governador (com parecer prévio do TCE-RJ).</p>
+          <div class="lib-code"><span class="c-gold">CCJ</span>             → Constitucionalidade e legalidade do projeto
+<span class="c-blue">C. FINANÇAS</span>     → Impacto econômico e fiscal
+<span class="c-green">TEMÁTICAS</span>       → Saúde, Transporte, DH, Segurança, etc.
+<span class="c-gold">PLENÁRIO</span>        → Votação final pelos 70 deputados</div>
+          <div class="lib-code"><span class="c-gold">Maioria simples</span>   → Maioria dos presentes (leis ordinárias)
+<span class="c-blue">Maioria absoluta</span>  → 36 dos 70 (leis complementares)
+<span class="c-red">2/3</span>              → 47 dos 70 (emendas à Constituição Estadual)</div>
+          <div class="lib-box">
+            <div class="lib-box-title">🗄️ Ordem do Dia — A "Gaveta"</div>
+            <div class="lib-box-text">O Presidente da ALERJ define quais projetos entram na pauta de cada sessão. Se não colocar, o projeto fica parado indefinidamente mesmo aprovado nas comissões. O <strong>Regime de Urgência</strong> (aprovado por maioria) é o mecanismo para furar essa gaveta.</div>
+          </div>
+          <div class="lib-box blue">
+            <div class="lib-box-title">Veto do Governador</div>
+            <div class="lib-box-text">Aprovada no plenário, a lei vai ao governador: sanciona ou veta. Se vetar, volta à ALERJ. A Assembleia pode <strong>derrubar o veto</strong> com maioria absoluta (36 votos).</div>
+          </div>
+        `
+      },
+      {
+        title: 'Câmara dos Vereadores do Rio',
+        content: `
+          <p class="lib-text"><strong>51 vereadores.</strong> Legisla sobre matérias de <strong>interesse local</strong> apenas — não pode legislar sobre direito penal (federal), ICMS (estadual), etc. Fiscaliza a Prefeitura com auxílio do <strong>TCM-RJ</strong>.</p>
+          <div class="lib-code"><span class="c-gold">Lei Orgânica</span>    → A "Constituição" do município. Emenda: 2/3 dos vereadores.
+<span class="c-blue">Competências</span>    → Zoneamento, posturas, transporte, LOA municipal
+<span class="c-red">NÃO pode</span>       → Direito penal, civil, trabalhista, tributário estadual</div>
+          <div class="lib-box purple">
+            <div class="lib-box-title">Poder sobre as Contas do Prefeito</div>
+            <div class="lib-box-text">A Câmara tem o <strong>voto final</strong> sobre as contas do prefeito — pode derrubar o parecer negativo do TCM-RJ com <strong>2/3 dos votos</strong> (34 dos 51). Um prefeito com base sólida na Câmara praticamente nunca tem contas rejeitadas.</div>
+          </div>
+        `
+      },
+      {
+        title: 'Comparativo ALERJ × Câmara',
+        content: `
+          <div class="lib-code"><span class="c-gold">CRITÉRIO           ALERJ                    CÂMARA</span>
+Composição         70 deputados             51 vereadores
+Âmbito             Estadual                 Municipal (local)
+Fiscaliza          Governador               Prefeito
+Tribunal           TCE-RJ                   TCM-RJ
+Constituição       Const. Estadual          Lei Orgânica
+Emenda (quórum)    2/3 = 47 votos           2/3 = 34 votos
+Ind. Conselheiros  4 dos 7 do TCE-RJ        —
+Contas (decisão)   ALERJ aprecia            Câmara decide (2/3)</div>
+        `
+      }
+    ]
+  },
+  {
+    id: 'limpe',
+    icon: '⚖️',
+    title: 'LIMPE e Princípios Constitucionais',
+    tag: 'CF/88',
+    sections: [
+      {
+        title: 'Os 5 Princípios do Art. 37',
+        content: `
+          <div class="lib-code"><span class="c-gold">L — LEGALIDADE</span>
+   O administrador SÓ pode fazer o que a lei expressamente autoriza.
+   (Diferente do particular: pode tudo que a lei não proíbe.)
+   Ato sem base legal = nulo.
+
+<span class="c-blue">I — IMPESSOALIDADE</span>
+   O ato serve à coletividade, não ao agente público.
+   Proíbe favoritismos, perseguições, nepotismo.
+   Súmula Vinculante 13 do STF: veda nepotismo.
+
+<span class="c-green">M — MORALIDADE</span>
+   Além de legal, deve ser ético e de boa-fé.
+   Fundamenta a Lei de Improbidade (Lei 8.429/92 + Lei 14.230/2021).
+
+<span class="c-purple">P — PUBLICIDADE</span>
+   Atos da Adm. devem ser transparentes e publicados.
+   Base da LAI (Lei 12.527/2011) e dos portais de transparência.
+
+<span class="c-gold">E — EFICIÊNCIA</span>
+   Inserido pela EC 19/1998 (Reforma Bresser).
+   Máxima racionalidade e menor desperdício.
+   Critério das auditorias operacionais do TCE-RJ.</div>
+        `
+      },
+      {
+        title: 'Como o TCE usa o LIMPE',
+        content: `
+          <div class="lib-code"><span class="c-red">Obra superfaturada</span>   → viola MORALIDADE + ECONOMICIDADE
+<span class="c-red">Sem licitação</span>        → viola LEGALIDADE + IMPESSOALIDADE
+<span class="c-red">Dados não publicados</span> → viola PUBLICIDADE
+<span class="c-red">Desperdício</span>          → viola EFICIÊNCIA + ECONOMICIDADE
+<span class="c-red">Nepotismo</span>            → viola IMPESSOALIDADE + MORALIDADE</div>
+        `
+      },
+      {
+        title: 'Os 3 Es + Economicidade',
+        content: `
+          <div class="lib-code"><span class="c-gold">EFICIÊNCIA</span>    → Como se faz. Relação custo/produto.
+               Custo por aluno, por leito, por km de rodovia.
+
+<span class="c-blue">EFICÁCIA</span>      → O que foi entregue (output/produto).
+               % metas do PPA atingidas, nº alunos matriculados.
+
+<span class="c-green">EFETIVIDADE</span>   → O que mudou na sociedade (outcome/impacto).
+               Melhora no IDEB, queda na mortalidade infantil.
+               Nível mais exigente de avaliação.
+
+<span class="c-purple">ECONOMICIDADE</span> → Quanto custou vs. quanto devia custar.
+               % economia em licitações, comparação com SINAPI.</div>
+          <div class="lib-box">
+            <div class="lib-box-title">Distinção Eficácia × Efetividade</div>
+            <div class="lib-box-text">Pode-se construir 12 UPAs (<strong>eficaz</strong> — entregou o produto) sem reduzir a mortalidade infantil (<strong>não efetivo</strong> — não gerou o impacto). Os TCs modernos cobram os dois — mas a auditoria de Efetividade ainda é incipiente no Brasil.</div>
+          </div>
+        `
+      }
+    ]
+  },
+  {
+    id: 'governanca',
+    icon: '🔭',
+    title: 'Governança e Gestão Pública',
+    tag: 'Teoria',
+    sections: [
+      {
+        title: 'Administração × Gestão × Governança',
+        content: `
+          <div class="lib-code"><span class="c-gold">ADMINISTRAÇÃO PÚBLICA</span>   → A estrutura formal.
+   Órgãos, entidades, cargos. "O que existe?"
+   Direta: Ministérios, Secretarias.
+   Indireta: Autarquias, Fundações, EPs, SEMs.
+
+<span class="c-blue">GESTÃO PÚBLICA</span>          → A execução operacional.
+   PPA, LOA, licitações, contratos, pessoal. "Como se executa?"
+
+<span class="c-green">GOVERNANÇA PÚBLICA</span>      → A direção estratégica.
+   Quem decide? Como decide? Quem responde? "Para quem e com que resultado?"</div>
+        `
+      },
+      {
+        title: 'Referencial TCU 2020 — 3 Mecanismos',
+        content: `
+          <div class="lib-code"><span class="c-gold">LIDERANÇA</span>   → Pessoas certas nos postos certos.
+   Cultura de integridade, código de ética,
+   gestão de conflitos de interesse.
+
+<span class="c-blue">ESTRATÉGIA</span>  → Planejamento estratégico institucional.
+   Gestão de riscos, KPIs, monitoramento,
+   alinhamento PPA/LDO/LOA.
+
+<span class="c-green">CONTROLE</span>    → Auditoria interna, compliance público,
+   transparência ativa e passiva (LAI),
+   canal de denúncias (ouvidoria funcional).</div>
+        `
+      },
+      {
+        title: 'Evolução dos Modelos Administrativos',
+        content: `
+          <div class="lib-code"><span class="c-gold">BUROCRÁTICO</span> (Weber · séc. XIX-XX)
+   Hierarquia rígida, regras escritas, impessoalidade.
+   Dominação legal-racional.
+   Crítica: lentidão e rigidez.
+
+<span class="c-blue">GERENCIAL / NGP</span> (Bresser-Pereira · Reforma 1995)
+   Foco em resultados, descentralização, contratos de gestão.
+   Agências reguladoras, Organizações Sociais (OS).
+   EC 19/1998: princípio da Eficiência.
+
+<span class="c-green">NOVA GOVERNANÇA</span> (Osborne · séc. XXI)
+   Redes, cocriação, participação da sociedade civil.
+   IA, big data, análise preditiva.
+   Estado como orquestrador de redes.</div>
+          <div class="lib-box red">
+            <div class="lib-box-title">Críticas Estruturais (P1 a P8)</div>
+            <div class="lib-box-text"><strong>P4 — Captura política:</strong> conselheiros indicados pelos fiscalizados. <strong>P5 — Controle formal:</strong> verifica a lei, não o impacto. <strong>P7 — Punição sem prevenção:</strong> repressivo, não preventivo. <strong>P8 — Baixa capacidade municipal:</strong> 91 municípios sem estrutura adequada.</div>
+          </div>
+        `
+      },
+      {
+        title: 'Accountability e Transparência',
+        content: `
+          <p class="lib-text"><strong>Accountability</strong> é a obrigação do agente público de explicar o que fez com o poder e o dinheiro.</p>
+          <div class="lib-code"><span class="c-gold">VERTICAL</span>    → Eleitor cobra o eleito nas urnas
+<span class="c-blue">HORIZONTAL</span>  → Órgãos de controle fiscalizam uns aos outros
+               (TCE fiscaliza prefeito, STF fiscaliza TCE, MP processa todos)</div>
+          <div class="lib-box purple">
+            <div class="lib-box-title">⚠️ Accountability Performática</div>
+            <div class="lib-box-text">Quando a transparência vira espetáculo, ela mascara a responsabilização real. O deputado performa na tribuna para o curral ideológico, ninguém olha quanto ele gastou. A TV Justiça criou o mesmo efeito no Judiciário — o magistrado decide para a câmera, não para as partes. Transparência performática ≠ transparência real.</div>
+          </div>
+        `
+      }
+    ]
+  },
+  {
+    id: 'politica',
+    icon: '🎭',
+    title: 'Política e Poder no RJ',
+    tag: 'Análise',
+    sections: [
+      {
+        title: 'Governismo de Coalizão',
+        content: `
+          <p class="lib-text">No Brasil, o governador monta maioria não por convicção ideológica, mas por <strong>distribuição de recursos orçamentários</strong>. É o "presidencialismo de coalizão" no nível estadual.</p>
+          <div class="lib-code"><span class="c-gold">O MECANISMO:</span>
+Governador precisa de votos na ALERJ
+        ↓
+Libera emendas de deputados aliados rapidamente
+Segura emendas de oposicionistas indefinidamente
+        ↓
+Deputado aprende: sem alinhamento, sem entrega
+Sem entrega, sem votos na reeleição
+        ↓
+Migra para a base governista</div>
+          <div class="lib-box">
+            <div class="lib-box-title">Imunidade Parlamentar — Limite do Controle</div>
+            <div class="lib-box-text">O voto do parlamentar é <strong>inviolável</strong> (imunidade material, CF/88). Vereador/deputado não responde pelo conteúdo do voto. Mas <strong>os atos paralelos</strong> — a negociação da troca, o recebimento de vantagem — podem ser responsabilizados. A troca de emenda por voto existe politicamente mas raramente deixa rastro jurídico.</div>
+          </div>
+        `
+      },
+      {
+        title: 'Judicialização e Politização',
+        content: `
+          <div class="lib-grid-2">
+            <div class="lib-box blue">
+              <div class="lib-box-title">Judicialização da Política</div>
+              <div class="lib-box-text">Temas que deveriam ser resolvidos no Legislativo vão parar no STF. Acontece pela omissão do Congresso — quando não decide, o Judiciário decide.</div>
+            </div>
+            <div class="lib-box red">
+              <div class="lib-box-title">Politização do Judiciário</div>
+              <div class="lib-box-text">O magistrado aplica viés ideológico em vez da lei. A tecnicidade a serviço de uma agenda. Os dois fenômenos se retroalimentam.</div>
+            </div>
+          </div>
+          <div class="lib-box purple">
+            <div class="lib-box-title">📺 TV Justiça — Lei 10.461/2002</div>
+            <div class="lib-box-text">A transmissão ao vivo criou a "judicialização da audiência": o magistrado decide para a câmera e a opinião pública, não apenas para as partes. O voto vira clipe no Twitter em 20 minutos. Incentivo perverso: retórica > técnica.</div>
+          </div>
+        `
+      },
+      {
+        title: 'Caos Institucional RJ 2026',
+        content: `
+          <div class="lib-code"><span class="c-gold">Mar/2026</span>  Castro renuncia antes de condenação do TSE (5x2).
+           Bacellar (presidente ALERJ) cassado e preso.
+           Vice Pampolha já havia saído para vaga no TCE-RJ.
+
+<span class="c-blue">Mar/2026</span>  Ricardo Couto (presidente TJ-RJ) assume interinamente.
+           Sem base política. Sem emendas pra negociar.
+           Governismo de coalizão completamente travado.
+
+<span class="c-red">Mai/2026</span>  STF debate eleição direta vs. indireta.
+           Placar dividido. Vista aberta pelo Min. Flávio Dino.
+           Quem envia a LOA até 30/set ainda é incerto.</div>
+          <div class="lib-box red">
+            <div class="lib-box-title">Conflito de Interesse — Pampolha no TCE</div>
+            <div class="lib-box-text">Ex-vice-governador indicado por Castro (antes de ser cassado) para vaga no TCE-RJ. O fiscalizado indicou quem vai fiscalizar. A <em>quis custodiet</em> se manifesta mais uma vez.</div>
+          </div>
+        `
+      }
+    ]
+  },
+  {
+    id: 'normas',
+    icon: '📜',
+    title: 'Arcabouço Normativo',
+    tag: 'Legislação',
+    sections: [
+      {
+        title: 'Normas Fundamentais',
+        content: `
+          <div class="lib-code"><span class="c-gold">CF/88</span>
+   Arts. 37 (LIMPE), 70-75 (controle externo), 163-169 (finanças).
+   A norma fundamental. Tudo parte daqui.
+
+<span class="c-blue">LC 101/2000 — LRF</span>
+   Limites de gastos com pessoal, endividamento, renúncia de receita.
+   Obriga RGF e RREO. Monitorada pelo TCE-RJ.
+
+<span class="c-green">Lei 14.133/2021</span>
+   Nova Lei de Licitações. Substituiu a Lei 8.666/93.
+   Pregão eletrônico como regra. ETP obrigatório.
+
+<span class="c-purple">Lei 12.527/2011 — LAI</span>
+   Lei de Acesso à Informação. Transparência ativa e passiva.
+   Prazo: 20 dias úteis para responder pedidos.
+
+<span class="c-gold">Lei 8.429/92 + Lei 14.230/2021</span>
+   Lei de Improbidade. Reforma de 2021 exige dolo específico.
+   Sanções: ressarcimento, multa, suspensão de direitos políticos.
+
+<span class="c-blue">Decreto 9.203/2017</span>
+   Política de Governança Federal. Referência para TCEs.
+
+<span class="c-green">Referencial TCU 2020</span>
+   3 mecanismos: Liderança, Estratégia, Controle.
+   Documento mais citado sobre governança pública no Brasil.
+
+<span class="c-muted">INTOSAI / ISSAI</span>
+   Normas Internacionais de Auditoria do Setor Público.
+   TCU e TCEs as adotam como referência técnica.</div>
+        `
+      },
+      {
+        title: 'Súmulas e Referências Rápidas',
+        content: `
+          <div class="lib-code"><span class="c-gold">SV 13 do STF</span>     → Veda nepotismo (parentesco até 3º grau)
+<span class="c-blue">EC 19/1998</span>       → Inseriu Eficiência no art. 37 da CF/88
+<span class="c-green">EC 86/2015</span>       → Emendas impositivas (âmbito federal)
+<span class="c-purple">Lei 4.320/64</span>     → Define os 3 estágios da despesa pública
+<span class="c-gold">LC 63/1990</span>       → Lei orgânica do TCE-RJ
+<span class="c-blue">Del. 338/2023</span>    → Regimento interno atual do TCE-RJ</div>
+        `
+      }
+    ]
+  }
+];
+
+let currentLibItem = 'tce-estrutura';
+
+function renderLibrary() {
+  const container = document.getElementById('lib-container');
+  const item = LIBRARY.find(x => x.id === currentLibItem) || LIBRARY[0];
+
+  const menuItems = LIBRARY.map(l => `
+    <div class="lib-menu-item ${l.id === currentLibItem ? 'active' : ''}" onclick="selectLibItem('${l.id}')">
+      <span class="lib-menu-icon">${l.icon}</span>
+      <span class="lib-menu-text">${l.title}</span>
+      <span class="lib-menu-tag">${l.tag}</span>
+    </div>
+  `).join('');
+
+  const sections = item.sections.map(s => `
+    <div class="lib-section">
+      <div class="lib-section-title">${s.title}</div>
+      ${s.content}
+    </div>
+  `).join('');
+
+  container.innerHTML = `
+    <div class="lib-grid">
+      <div class="lib-sidebar">
+        <div class="lib-sidebar-title">Temas</div>
+        ${menuItems}
+      </div>
+      <div class="lib-content">
+        <div class="lib-content-header">
+          <span class="lib-content-icon">${item.icon}</span>
+          <div>
+            <div class="lib-content-title">${item.title}</div>
+            <div style="font-family:var(--mono);font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-dim);margin-top:0.25rem">${item.tag}</div>
+          </div>
+        </div>
+        <div class="lib-content-body">${sections}</div>
+      </div>
+    </div>
+  `;
+}
+
+function selectLibItem(id) {
+  currentLibItem = id;
+  renderLibrary();
+  document.getElementById('lib-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 // ============ ESTADO ============
 let judgedCases = new Set();
 let simScores = [];
@@ -2137,6 +2974,7 @@ function switchViewDirect(view) {
   const tabs = document.querySelectorAll('.tab');
   if (view === 'simulador') tabs[1].classList.add('active');
   else if (view === 'formularios') tabs[2].classList.add('active');
+  else if (view === 'biblioteca') tabs[3].classList.add('active');
   else tabs[0].classList.add('active');
 }
 
@@ -2144,6 +2982,7 @@ function switchViewDirect(view) {
 renderCases();
 renderSimMenu();
 renderFormMenu();
+renderLibrary();
 </script>
 </body>
 </html>
